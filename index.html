@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doação PIX</title>
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#111;
+color:white;
+}
+
+input, textarea{
+width:300px;
+padding:10px;
+margin:10px;
+}
+
+button{
+padding:10px 20px;
+background:#00c853;
+border:none;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Envie um PIX e apareça na live!</h1>
+
+<p>Chave PIX: SUA CHAVE PIX</p>
+
+<input id="nome" placeholder="Seu nome">
+
+<br>
+
+<textarea id="msg" placeholder="Mensagem para aparecer na live"></textarea>
+
+<br>
+
+<button onclick="enviar()">Enviar mensagem</button>
+
+<script>
+
+function enviar(){
+
+let nome = document.getElementById("nome").value
+let msg = document.getElementById("msg").value
+
+fetch("/api/msg",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+nome:nome,
+msg:msg
+})
+})
+
+alert("Agora envie o PIX!")
+}
+
+</script>
+
+</body>
+</html>
